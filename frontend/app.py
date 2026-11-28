@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -44,6 +45,14 @@ st.set_page_config(
     page_icon="🧠",
     layout="wide",
 )
+
+# Sync Streamlit Cloud Secrets into environment variables before Settings() is loaded
+try:
+    for _k, _v in st.secrets.items():
+        if isinstance(_v, (str, int, float, bool)) and _k not in os.environ:
+            os.environ[_k] = str(_v)
+except Exception:
+    pass
 
 
 @st.cache_resource

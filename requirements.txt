@@ -15,9 +15,8 @@ plotly>=5.24.0
 sqlalchemy>=2.0.35
 sqlglot>=25.24.0
 
-# AI, Embeddings & Vector Search
+# AI & Vector Search (lightweight cloud-safe default; see requirements-ml.txt for neural SentenceTransformer)
 groq>=0.11.0
-sentence-transformers>=3.1.1
 faiss-cpu>=1.8.0.post1
 numpy>=1.26.4
 

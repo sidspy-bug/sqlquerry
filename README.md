@@ -54,3 +54,18 @@ QueryAI converts natural-language questions into validated, schema-aware, read-o
    ```bash
    docker compose up --build
    ```
+
+## Deploy to Streamlit Community Cloud (Zero Terminal After Push)
+
+1. Push this repository to GitHub (e.g., via VS Code Source Control or GitHub Desktop).
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**.
+3. Select your repository (`sidspy-bug/sqlquerry`), branch `main`, and **Main file path**: `frontend/app.py`.
+4. Open **Advanced settings → Secrets** and paste your LLM configuration:
+   ```toml
+   LLM_PROVIDER = "nvidia"
+   NVIDIA_API_KEY = "your-openrouter-or-nvidia-key"
+   NVIDIA_BASE_URL = "https://openrouter.ai/api/v1"
+   NVIDIA_MODEL = "nvidia/nemotron-3-nano-30b-a3b:free"
+   ```
+5. Click **Deploy** — QueryAI automatically seeds `database/university.db` and builds the FAISS vector indexes on first boot.
+

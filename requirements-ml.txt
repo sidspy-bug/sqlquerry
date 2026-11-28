@@ -1,0 +1,5 @@
+# Optional full ML dependencies for local / Docker neural embeddings (all-MiniLM-L6-v2)
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+sentence-transformers>=3.1.1

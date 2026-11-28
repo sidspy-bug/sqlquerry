@@ -10,6 +10,7 @@ env/
 
 # Environment & Secrets
 .env
+.streamlit/secrets.toml
 
 # Runtime artifacts
 logs/*.log
