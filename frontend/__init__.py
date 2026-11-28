@@ -1,0 +1,1 @@
+"""QueryAI Streamlit frontend package."""

@@ -1,0 +1,190 @@
+{
+  "tables": {
+    "departments": {
+      "description": "Academic departments offering degree programs such as CSE, ECE, ME, CE, AI&DS, and IT.",
+      "synonyms": ["department", "departments", "branch", "branches", "stream", "faculty division"],
+      "allowed_roles": ["admin", "analyst", "faculty", "guest"],
+      "sensitive": false,
+      "columns": {
+        "department_id": {
+          "description": "Unique identifier for the department.",
+          "synonyms": ["dept id", "department code"],
+          "sample_authorized": true
+        },
+        "department_name": {
+          "description": "Short name of the academic department (e.g., CSE, ECE, ME, CE, AI&DS, IT).",
+          "synonyms": ["department", "branch", "dept", "stream", "program"],
+          "sample_authorized": true
+        }
+      }
+    },
+    "students": {
+      "description": "Enrolled university students with academic semester, department affiliation, and cumulative GPA.",
+      "synonyms": ["student", "students", "learner", "learners", "undergrad", "topper", "toppers"],
+      "allowed_roles": ["admin", "analyst", "faculty"],
+      "sensitive": false,
+      "columns": {
+        "student_id": {
+          "description": "Unique student identifier.",
+          "synonyms": ["roll number", "id", "student code"],
+          "sample_authorized": false
+        },
+        "name": {
+          "description": "Full name of the student.",
+          "synonyms": ["student name", "full name"],
+          "sample_authorized": false
+        },
+        "department_id": {
+          "description": "Foreign key linking the student to departments.department_id.",
+          "synonyms": ["dept id", "branch id"],
+          "sample_authorized": false
+        },
+        "semester": {
+          "description": "Current semester number from 1 to 8.",
+          "synonyms": ["sem", "term", "year"],
+          "sample_authorized": true
+        },
+        "cgpa": {
+          "description": "Cumulative Grade Point Average on a 0.0 to 10.0 scale.",
+          "synonyms": ["gpa", "grade point", "score", "academic performance"],
+          "sample_authorized": true
+        }
+      }
+    },
+    "courses": {
+      "description": "Academic courses offered at the university along with credit weights.",
+      "synonyms": ["course", "courses", "subject", "subjects", "class", "classes"],
+      "allowed_roles": ["admin", "analyst", "faculty", "guest"],
+      "sensitive": false,
+      "columns": {
+        "course_id": {
+          "description": "Unique course identifier.",
+          "synonyms": ["subject id", "course code"],
+          "sample_authorized": false
+        },
+        "course_name": {
+          "description": "Official title of the course (e.g., Database Management Systems, Machine Learning).",
+          "synonyms": ["course", "subject", "subject name", "title"],
+          "sample_authorized": true
+        },
+        "credits": {
+          "description": "Credit value assigned to the course (1 to 6).",
+          "synonyms": ["credit", "credit hours", "weightage"],
+          "sample_authorized": true
+        }
+      }
+    },
+    "faculty": {
+      "description": "University teaching faculty members assigned to academic departments.",
+      "synonyms": ["faculty", "professor", "professors", "teacher", "teachers", "instructor", "staff"],
+      "allowed_roles": ["admin", "analyst", "faculty", "guest"],
+      "sensitive": false,
+      "columns": {
+        "faculty_id": {
+          "description": "Unique faculty member identifier.",
+          "synonyms": ["teacher id", "staff id"],
+          "sample_authorized": false
+        },
+        "name": {
+          "description": "Full name and title of the faculty member.",
+          "synonyms": ["faculty name", "professor name", "instructor name"],
+          "sample_authorized": true
+        },
+        "department_id": {
+          "description": "Foreign key linking faculty member to departments.department_id.",
+          "synonyms": ["dept id", "department"],
+          "sample_authorized": false
+        }
+      }
+    },
+    "enrollments": {
+      "description": "Course registrations per student along with numeric marks scored out of 100.",
+      "synonyms": ["enrollment", "enrollments", "registration", "grades", "scores", "marks", "results"],
+      "allowed_roles": ["admin", "analyst", "faculty"],
+      "sensitive": false,
+      "columns": {
+        "enrollment_id": {
+          "description": "Unique enrollment record identifier.",
+          "synonyms": ["registration id"],
+          "sample_authorized": false
+        },
+        "student_id": {
+          "description": "Foreign key referencing students.student_id.",
+          "synonyms": ["student"],
+          "sample_authorized": false
+        },
+        "course_id": {
+          "description": "Foreign key referencing courses.course_id.",
+          "synonyms": ["course", "subject"],
+          "sample_authorized": false
+        },
+        "marks": {
+          "description": "Numeric marks scored by the student in the course (0.0 to 100.0).",
+          "synonyms": ["score", "scoring", "grade", "points", "percentage"],
+          "sample_authorized": false
+        }
+      }
+    },
+    "attendance": {
+      "description": "Daily class attendance logs per student and course with Present, Absent, or Late status.",
+      "synonyms": ["attendance", "presence", "absenteeism", "absences", "classes attended"],
+      "allowed_roles": ["admin", "analyst", "faculty"],
+      "sensitive": false,
+      "columns": {
+        "attendance_id": {
+          "description": "Unique attendance log identifier.",
+          "synonyms": ["log id"],
+          "sample_authorized": false
+        },
+        "student_id": {
+          "description": "Foreign key referencing students.student_id.",
+          "synonyms": ["student"],
+          "sample_authorized": false
+        },
+        "course_id": {
+          "description": "Foreign key referencing courses.course_id.",
+          "synonyms": ["course"],
+          "sample_authorized": false
+        },
+        "date": {
+          "description": "Session date in ISO YYYY-MM-DD format.",
+          "synonyms": ["session date", "day", "class date"],
+          "sample_authorized": true
+        },
+        "status": {
+          "description": "Attendance status: Present, Absent, or Late.",
+          "synonyms": ["attendance status", "present", "absent", "late"],
+          "sample_authorized": true
+        }
+      }
+    },
+    "fees": {
+      "description": "Tuition and university fee billing records and payment statuses per student.",
+      "synonyms": ["fee", "fees", "tuition", "payment", "payments", "dues", "billing", "invoice"],
+      "allowed_roles": ["admin", "analyst"],
+      "sensitive": true,
+      "columns": {
+        "fee_id": {
+          "description": "Unique fee record identifier.",
+          "synonyms": ["invoice id", "receipt id"],
+          "sample_authorized": false
+        },
+        "student_id": {
+          "description": "Foreign key referencing students.student_id.",
+          "synonyms": ["student"],
+          "sample_authorized": false
+        },
+        "amount": {
+          "description": "Fee amount billed in INR.",
+          "synonyms": ["fee amount", "tuition amount", "dues", "balance"],
+          "sample_authorized": false
+        },
+        "payment_status": {
+          "description": "Payment state: Paid, Pending, or Overdue.",
+          "synonyms": ["status", "paid", "unpaid", "pending", "overdue", "due"],
+          "sample_authorized": true
+        }
+      }
+    }
+  }
+}

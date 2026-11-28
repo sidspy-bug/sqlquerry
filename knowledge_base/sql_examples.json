@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ex_01",
+    "question": "Find the top five students in CSE by CGPA",
+    "sql": "SELECT s.name, s.cgpa, s.semester FROM students s JOIN departments d ON s.department_id = d.department_id WHERE d.department_name = 'CSE' ORDER BY s.cgpa DESC LIMIT 5;",
+    "tables": ["students", "departments"],
+    "category": "join_ranking"
+  },
+  {
+    "id": "ex_02",
+    "question": "Show students scoring above 80 in Database Management Systems",
+    "sql": "SELECT s.name, c.course_name, e.marks FROM enrollments e JOIN students s ON e.student_id = s.student_id JOIN courses c ON e.course_id = c.course_id WHERE c.course_name = 'Database Management Systems' AND e.marks > 80 ORDER BY e.marks DESC;",
+    "tables": ["enrollments", "students", "courses"],
+    "category": "multi_join_filter"
+  },
+  {
+    "id": "ex_03",
+    "question": "What is the average CGPA per department?",
+    "sql": "SELECT d.department_name, ROUND(AVG(s.cgpa), 2) AS avg_cgpa, COUNT(s.student_id) AS student_count FROM departments d LEFT JOIN students s ON d.department_id = s.department_id GROUP BY d.department_id, d.department_name ORDER BY avg_cgpa DESC;",
+    "tables": ["departments", "students"],
+    "category": "aggregation"
+  },
+  {
+    "id": "ex_04",
+    "question": "List all faculty members in the AI&DS department",
+    "sql": "SELECT f.name AS faculty_name, d.department_name FROM faculty f JOIN departments d ON f.department_id = d.department_id WHERE d.department_name = 'AI&DS' ORDER BY f.name;",
+    "tables": ["faculty", "departments"],
+    "category": "join_filter"
+  },
+  {
+    "id": "ex_05",
+    "question": "Count total enrollments and average marks for each course",
+    "sql": "SELECT c.course_name, c.credits, COUNT(e.enrollment_id) AS enrollment_count, ROUND(AVG(e.marks), 2) AS avg_marks FROM courses c LEFT JOIN enrollments e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name, c.credits ORDER BY enrollment_count DESC;",
+    "tables": ["courses", "enrollments"],
+    "category": "aggregation"
+  },
+  {
+    "id": "ex_06",
+    "question": "Which students have pending or overdue fees?",
+    "sql": "SELECT s.name, d.department_name, f.amount, f.payment_status FROM fees f JOIN students s ON f.student_id = s.student_id JOIN departments d ON s.department_id = d.department_id WHERE f.payment_status IN ('Pending', 'Overdue') ORDER BY f.amount DESC;",
+    "tables": ["fees", "students", "departments"],
+    "category": "multi_join_filter"
+  },
+  {
+    "id": "ex_07",
+    "question": "Calculate total pending and overdue fee amount by department",
+    "sql": "SELECT d.department_name, SUM(f.amount) AS total_due, COUNT(f.fee_id) AS due_records FROM fees f JOIN students s ON f.student_id = s.student_id JOIN departments d ON s.department_id = d.department_id WHERE f.payment_status IN ('Pending', 'Overdue') GROUP BY d.department_name ORDER BY total_due DESC;",
+    "tables": ["fees", "students", "departments"],
+    "category": "aggregation"
+  },
+  {
+    "id": "ex_08",
+    "question": "Show attendance percentage for each student",
+    "sql": "SELECT s.name, COUNT(a.attendance_id) AS total_classes, SUM(CASE WHEN a.status = 'Present' THEN 1 ELSE 0 END) AS present_count, ROUND(100.0 * SUM(CASE WHEN a.status = 'Present' THEN 1 ELSE 0 END) / COUNT(a.attendance_id), 2) AS attendance_pct FROM students s JOIN attendance a ON s.student_id = a.student_id GROUP BY s.student_id, s.name ORDER BY attendance_pct DESC;",
+    "tables": ["students", "attendance"],
+    "category": "aggregation_case"
+  },
+  {
+    "id": "ex_09",
+    "question": "Find students whose CGPA is above the overall university average",
+    "sql": "SELECT s.name, d.department_name, s.cgpa FROM students s JOIN departments d ON s.department_id = d.department_id WHERE s.cgpa > (SELECT AVG(cgpa) FROM students) ORDER BY s.cgpa DESC;",
+    "tables": ["students", "departments"],
+    "category": "subquery"
+  },
+  {
+    "id": "ex_10",
+    "question": "How many faculty members does each department have?",
+    "sql": "SELECT d.department_name, COUNT(f.faculty_id) AS faculty_count FROM departments d LEFT JOIN faculty f ON d.department_id = f.department_id GROUP BY d.department_id, d.department_name ORDER BY faculty_count DESC;",
+    "tables": ["departments", "faculty"],
+    "category": "aggregation"
+  },
+  {
+    "id": "ex_11",
+    "question": "List students in semester 6 or higher with CGPA at least 8.5",
+    "sql": "SELECT s.name, d.department_name, s.semester, s.cgpa FROM students s JOIN departments d ON s.department_id = d.department_id WHERE s.semester >= 6 AND s.cgpa >= 8.5 ORDER BY s.cgpa DESC;",
+    "tables": ["students", "departments"],
+    "category": "filter"
+  },
+  {
+    "id": "ex_12",
+    "question": "Show attendance status breakdown by course",
+    "sql": "SELECT c.course_name, a.status, COUNT(*) AS record_count FROM attendance a JOIN courses c ON a.course_id = c.course_id GROUP BY c.course_name, a.status ORDER BY c.course_name, record_count DESC;",
+    "tables": ["attendance", "courses"],
+    "category": "aggregation"
+  },
+  {
+    "id": "ex_13",
+    "question": "List all courses with 4 credits",
+    "sql": "SELECT course_id, course_name, credits FROM courses WHERE credits = 4 ORDER BY course_name;",
+    "tables": ["courses"],
+    "category": "simple_select"
+  },
+  {
+    "id": "ex_14",
+    "question": "Who scored the highest marks in Machine Learning?",
+    "sql": "SELECT s.name, c.course_name, e.marks FROM enrollments e JOIN students s ON e.student_id = s.student_id JOIN courses c ON e.course_id = c.course_id WHERE c.course_name = 'Machine Learning' ORDER BY e.marks DESC LIMIT 1;",
+    "tables": ["enrollments", "students", "courses"],
+    "category": "ranking"
+  },
+  {
+    "id": "ex_15",
+    "question": "Show fee collection summary grouped by payment status",
+    "sql": "SELECT payment_status, COUNT(*) AS total_records, ROUND(SUM(amount), 2) AS total_amount FROM fees GROUP BY payment_status ORDER BY total_amount DESC;",
+    "tables": ["fees"],
+    "category": "aggregation"
+  }
+]

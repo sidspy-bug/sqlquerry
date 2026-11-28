@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+
+# Runtime artifacts
+logs/*.log
+logs/*.jsonl
+vector_store/*.index
+vector_store/*.json
+vector_store/*.npy
+database/*.db
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

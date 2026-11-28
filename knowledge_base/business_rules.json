@@ -1,0 +1,34 @@
+{
+  "terminology": [
+    {
+      "term": "topper / top students",
+      "definition": "Students ranked by highest students.cgpa (or enrollments.marks when a specific course is mentioned).",
+      "sql_hint": "ORDER BY s.cgpa DESC"
+    },
+    {
+      "term": "unpaid / due fees",
+      "definition": "Fee records where fees.payment_status is either 'Pending' or 'Overdue'.",
+      "sql_hint": "f.payment_status IN ('Pending', 'Overdue')"
+    },
+    {
+      "term": "attendance rate / percentage",
+      "definition": "Percentage of attendance rows with status = 'Present' out of total attendance rows.",
+      "sql_hint": "ROUND(100.0 * SUM(CASE WHEN status = 'Present' THEN 1 ELSE 0 END) / COUNT(*), 2)"
+    },
+    {
+      "term": "scoring / marks",
+      "definition": "Course scores are stored in enrollments.marks (0 to 100), whereas overall GPA is students.cgpa (0 to 10).",
+      "sql_hint": "enrollments.marks vs students.cgpa"
+    },
+    {
+      "term": "department codes",
+      "definition": "Departments are identified by short codes in departments.department_name: CSE, ECE, ME, CE, AI&DS, IT.",
+      "sql_hint": "d.department_name = 'CSE'"
+    }
+  ],
+  "security_rules": [
+    "Only single-statement read-only SELECT queries are permitted.",
+    "DML/DDL statements (INSERT, UPDATE, DELETE, DROP, ALTER, CREATE, PRAGMA, ATTACH) are strictly prohibited.",
+    "Access to tables is governed by the caller's RBAC role."
+  ]
+}
